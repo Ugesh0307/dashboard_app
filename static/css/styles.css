@@ -1,0 +1,158 @@
+/* =========================================================
+   TABLE BASE STYLES
+========================================================= */
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.text-wrap {
+  white-space: normal !important;
+}
+
+textarea.table-edit {
+  width: 100%;
+  min-height: 34px;
+  resize: vertical;
+}
+
+.select-status {
+  width: 100%;
+}
+
+.table {
+  font-size: 0.9rem;
+}
+
+.table th,
+.table td {
+  padding-top: 0.4rem;
+  padding-bottom: 0.4rem;
+}
+
+/* =========================================================
+   1) ROW COLOR CODING BASED ON STATUS
+========================================================= */
+
+tr.status-selected {
+  background-color: #e8f8ee !important; /* light green */
+}
+
+tr.status-rejected {
+  background-color: #fdeaea !important; /* light red */
+}
+
+tr.status-in-progress {
+  background-color: #fff9e6 !important; /* light yellow */
+}
+
+tr.status-on-hold {
+  background-color: #f1f1f1 !important; /* light grey */
+}
+
+/* Dark mode overrides */
+:root[data-bs-theme='dark'] tr.status-selected {
+  background-color: rgba(0, 255, 0, 0.12) !important;
+}
+
+:root[data-bs-theme='dark'] tr.status-rejected {
+  background-color: rgba(255, 0, 0, 0.12) !important;
+}
+
+:root[data-bs-theme='dark'] tr.status-in-progress {
+  background-color: rgba(255, 255, 0, 0.12) !important;
+}
+
+:root[data-bs-theme='dark'] tr.status-on-hold {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+/* =========================================================
+   2) STICKY HEADER FOR DATATABLES
+========================================================= */
+
+table.dataTable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--bs-body-bg);
+  box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+}
+
+/* =========================================================
+   3) CSV & EXCEL EXPORT BUTTON STYLING
+========================================================= */
+
+.btn-csv, .btn-excel {
+  border-radius: .75rem;
+  padding: .35rem .8rem;
+  font-weight: 600;
+  letter-spacing: .5px;
+}
+
+.btn-csv {
+  --csv-bg: #e6f2ff;
+  --csv-fg: #0b5ed7;
+  --csv-br: #9ec5fe;
+  --csv-bg-hover: #d7ebff;
+  --csv-fg-hover: #084298;
+  --csv-shadow: 0 0 0 .2rem rgba(13,110,253,.15);
+
+  background-color: var(--csv-bg) !important;
+  color: var(--csv-fg) !important;
+  border: 1px solid var(--csv-br) !important;
+  box-shadow: none !important;
+}
+
+.btn-csv:hover {
+  background-color: var(--csv-bg-hover) !important;
+  color: var(--csv-fg-hover) !important;
+  box-shadow: var(--csv-shadow) !important;
+}
+
+/* Excel */
+.btn-excel {
+  background-color: #e8f5e9 !important;  /* light green */
+  color: #2e7d32 !important;             /* dark green */
+  border: 1px solid #a5d6a7 !important;
+}
+
+.btn-excel:hover {
+  background-color: #d7ebd8 !important;
+  color: #1b5e20 !important;
+  box-shadow: 0 0 0 .2rem rgba(76,175,80,.25);
+}
+.progress {
+  height: 22px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Dark mode variations */
+:root[data-bs-theme='dark'] .btn-excel {
+  background-color: #133a13 !important;
+  color: #a5e6a5 !important;
+  border: 1px solid #1d5c1d !important;
+}
+
+:root[data-bs-theme='dark'] .btn-excel:hover {
+  background-color: #194a19 !important;
+}
+
+/* Button spacing inside DataTables */
+div.dt-buttons .btn-csv,
+div.dt-buttons .btn-excel {
+  margin-right: .4rem;
+}
+
+/* =========================================================
+   4) SPINNER IN UPDATE BUTTON (Handled by JS)
+========================================================= */
+
+button.upd-update:disabled {
+  opacity: .7;
+}
+
+/* =========================================================
+   END OF FILE
+========================================================= */

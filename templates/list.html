@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% set page_id = 'list' %}
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h4 class="mb-0">{{ title }}</h4>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+
+      <!-- Filters Row -->
+      <div class="row g-3 align-items-end">
+
+        <!-- Skills -->
+        <div class="col-12 col-md-4">
+          <label class="form-label" for="skillFilter">Skill(s)</label>
+          <select class="form-select" id="skillFilter" multiple></select>
+        </div>
+
+        <!-- Experience Min -->
+        <div class="col-6 col-md-2">
+          <label class="form-label" for="expMin">Experience Min</label>
+          <input type="number" class="form-control" id="expMin" step="0.5" placeholder="0">
+        </div>
+
+        <!-- Location -->
+        <div class="col-12 col-md-3">
+          <label class="form-label" for="locationFilter">Location</label>
+          <select class="form-select" id="locationFilter">
+            <option value="">All</option>
+          </select>
+        </div>
+
+        <!-- Manage Columns -->
+        <div class="col-12 col-md-2">
+          <label class="form-label d-block">&nbsp;</label>
+          <div class="dropdown">
+            <button class="btn btn-outline-secondary w-100" id="btnManageColumns" data-bs-toggle="dropdown">
+              Manage Columns
+            </button>
+            <div class="dropdown-menu dropdown-menu-end p-2" style="min-width: 260px; max-height: 320px; overflow:auto;">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong>Show/Hide Columns</strong>
+                <button type="button" class="btn btn-link btn-sm p-0" id="btnResetCols">Reset</button>
+              </div>
+              <div id="manageColsContainer" class="d-grid gap-2">
+                <!-- checkboxes injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden preset status -->
+        <input type="hidden" id="presetStatus" value="{{ preset_status }}">
+
+        <!-- Apply -->
+        <div class="col-6 col-md-1 d-grid">
+          <button class="btn btn-primary" id="applyFilters">Apply</button>
+        </div>
+
+        <!-- Clear -->
+        <div class="col-6 col-md-1 d-grid">
+          <button class="btn btn-secondary" id="clearFilters">Clear</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="card">
+    <div class="card-body">
+      <table id="employeeTable" class="table table-striped" style="width:100%">
+        <thead>
+          <tr id="listHeaderRow"></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+{% endblock %}
